@@ -19,15 +19,22 @@ def add_error():
     question = input("请输入题目：")
     answer = input("请输入答案：")
     analysis = input("请输入解析：")
+    print("请选择难度：1-简单  2-中等  3-困难")
+    diff_choice = input("输入序号：")
+    diff_map = {"1": "简单", "2": "中等", "3": "困难"}
+    difficulty = diff_map.get(diff_choice, "未标记")
+
     item = {
         "question": question,
         "answer": answer,
-        "analysis": analysis
+        "analysis": analysis,
+        "difficulty": difficulty
     }
-    data = load_data()
-    data.append(item)
-    save_data(data)
-    print("✅ 错题添加成功！")
+    errors = load_data()
+    errors.append(item)
+    save_data(errors)
+    print("✅ 错题添加成功，难度：", difficulty)
+
 
 def delete_error():
     """根据序号删除错题"""
