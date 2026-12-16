@@ -1,1 +1,13 @@
-error_list.json
+# Python 缓存文件
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# 备份文件
+*.bak
+*.tmp
+
+# 日志
+*.log
+
